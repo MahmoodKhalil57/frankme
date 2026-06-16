@@ -1,0 +1,5 @@
+FrankMe — type Franko (Arabizi) and get Arabic.
+
+• Type the way you chat: ezayak, 7abibi, 5alas → إزيك، حبيبي، خلاص
+• Smart suggestions powered by a dictionary + phonetic matching
+• Works in every app, fully on-device — nothing you type leaves your phone

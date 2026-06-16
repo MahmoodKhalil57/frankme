@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FrankMe launcher mark: purple field, white "F", gold accent. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#5C218C"
+        android:pathData="M0,0 h108 v108 h-108 z" />
+    <!-- F stem -->
+    <path
+        android:fillColor="#F3ECFB"
+        android:pathData="M38,30 h11 v48 h-11 z" />
+    <!-- F top bar -->
+    <path
+        android:fillColor="#F3ECFB"
+        android:pathData="M38,30 h30 v11 h-30 z" />
+    <!-- F middle bar -->
+    <path
+        android:fillColor="#F3ECFB"
+        android:pathData="M38,49 h23 v11 h-23 z" />
+    <!-- gold accent -->
+    <path
+        android:fillColor="#F5C451"
+        android:pathData="M64,67 h11 v11 h-11 z" />
+</vector>

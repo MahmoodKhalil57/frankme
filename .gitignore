@@ -12,7 +12,8 @@ android/.idea/
 *.iml
 .cxx/
 
-# os
+# editor / os
+.vscode/
 .DS_Store
 
 # secrets — NEVER commit

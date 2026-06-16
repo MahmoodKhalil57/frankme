@@ -140,14 +140,15 @@ fully under our control):
   — an enable wizard (deep-links to keyboard settings + the input-method picker),
   with upfront privacy copy.
 
-**Building the APK** (this repo's sandbox has Bun but no Android SDK):
+**Building it** (needs a JDK 17 + Android SDK — `scripts/setup-android-sdk.sh`
+installs them headlessly):
 
 ```bash
-# Prereqs: Android SDK + JDK 17 (Android Studio is easiest).
-bun run engine/scripts/export-android-assets.ts   # refresh the data assets
-cd android
-./gradlew assembleDebug                            # → app/build/outputs/apk/debug/app-debug.apk
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+bash scripts/setup-android-sdk.sh    # one-time toolchain
+bash scripts/make-keystore.sh        # one-time signing key
+bun run play:build                   # → app/build/outputs/bundle/release/app-release.aab (signed)
+# or a sideloadable APK:
+cd android && ./gradlew assembleDebug && adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 Then open the **FrankMe** app → enable it in keyboard settings → switch to it in
@@ -181,10 +182,27 @@ the `.env` contract, and the verified API sequence are in
 
 ---
 
+## Privacy & offline
+
+FrankMe works **100% offline** and is private *by construction*, not by promise:
+
+- The Android app declares **no `<uses-permission>`** — not even `INTERNET`. It is
+  therefore *incapable* of making a network request; there is no code path to the
+  network and the OS wouldn't allow one.
+- The engine, dictionary, and phonetic matcher all run **on-device** from
+  bundled assets. Nothing you type is logged, stored off-device, or transmitted.
+- This is also the app's Play **Data safety** declaration: *no data collected, no
+  data shared.*
+
+(The Yamli/Maren references in the engine docs are historical prior art for the
+*web demo* only — they were never wired into the keyboard.)
+
+---
+
 ## Roadmap
 
 - **Phase 1 — engine + web demo** ✅ *(done, runs today)*
-- **Phase 2 — Android IME APK** ✅ *scaffolded* — compile with the Android SDK, then iterate on the on-device keyboard UX.
+- **Phase 2 — Android IME APK** ✅ *built, signed & published to internal testing* — headless build + `.env`-driven Play publishing both working end to end.
 - **Phase 3 — dictionary/LM quality** — fold in open Arabic frequency corpora (CAMeL DA list `CC BY-SA`, Wikidata lexemes `CC0`, Leipzig `arz` Egyptian `CC BY`), add weighted-Levenshtein OOV fallback, dialect selector, and per-user adaptation. Targets and licenses are tabulated in the brief.
 
 ---
@@ -198,3 +216,15 @@ the `.env` contract, and the verified API sequence are in
 - **HeliBoard** — the maintained open-source AOSP-LatinIME keyboard recommended as the production fork base. https://github.com/Helium314/HeliBoard
 
 See [`docs/RESEARCH_BRIEF.md`](docs/RESEARCH_BRIEF.md) for the full source-cited analysis and the prioritized data-asset table.
+
+---
+
+## License
+
+FrankMe is free software licensed under the **GNU General Public License v3.0 or
+later** — see [`LICENSE`](LICENSE). You may use, study, share, and modify it; any
+distributed derivative must remain open under the same terms.
+
+Contributions are welcome. Note that some Arabic NLP corpora referenced for the
+*Phase 3* roadmap carry their own licenses (CC BY-SA, CC0, research-only) — check
+`docs/RESEARCH_BRIEF.md` before bundling any of them, so the GPL release stays clean.

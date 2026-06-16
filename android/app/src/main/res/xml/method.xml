@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Input-method metadata. The OS reads this to list FrankMe under
+  Settings > System > Languages & input > On-screen keyboard.
+
+  The subtype advertises a Latin-script input that produces Arabic
+  (imeSubtypeLocale="ar"), tagged ar-Latn per BCP-47 so the system knows it is
+  romanized-Arabic input.
+-->
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="com.frankme.ime.SetupActivity">
+    <subtype
+        android:label="@string/subtype_franko"
+        android:imeSubtypeLocale="ar"
+        android:languageTag="ar-Latn"
+        android:imeSubtypeMode="keyboard" />
+</input-method>
