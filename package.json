@@ -1,0 +1,21 @@
+{
+  "name": "frankme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FrankMe — a Franco-Arabic (Franko / Arabizi) transliteration keyboard. Type 'ezayak' on a Latin keyboard, get إزيك.",
+  "workspaces": [
+    "engine",
+    "web"
+  ],
+  "scripts": {
+    "test": "bun test engine",
+    "web": "bun run web/server.ts",
+    "demo": "bun run web/server.ts",
+    "play:publish": "bun run scripts/publish.ts",
+    "play:keystore": "bash scripts/make-keystore.sh",
+    "play:build": "bash scripts/build-aab.sh"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0"
+  }
+}

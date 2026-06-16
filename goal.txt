@@ -1,0 +1,11 @@
+Microsoft Maren lets you type in Arabic on an English keyboard. No more searching for Arabic alphabets, all you need to do is spell the text out in Romanized Arabic, “ezayak” for example, and Microsoft Maren will give you word options in written Arabic.
+
+I want to create a GBoard language based on this that allows user to write in Franko similar to how apple allows users to write in Arabizi using Microsoft Maren or similar softwares that we can encorporate to build this new language that can be boarded seemlessly to GBoard
+
+https://www.ujca.cz/resources/ime/maren
+https://github.com/OthmanAba/awesome-arabic
+https://github.com/amasad/arabish
+
+yamli
+https://www.yamli.com/
+https://api.yamli.com/js/yamli_api.js
